@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    container_name: students_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-students_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-1}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema_init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - students_network
+
+  server:
+    build: .
+    container_name: students_server
+    depends_on:
+      - postgres
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-students_db}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-1}
+      - SERVER_PORT=${SERVER_PORT:-7435}
+    ports:
+      - "7435:7435"
+    volumes:
+      - ./config.json:/app/server/config.json:ro
+    networks:
+      - students_network
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+volumes:
+  postgres_data:
+
+networks:
+  students_network:
+    driver: bridge

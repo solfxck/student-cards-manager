@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Управление личными карточками студентов</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QVBoxLayout" name="searchLayout">
+      <item>
+       <layout class="QHBoxLayout" name="searchRowLayout">
+        <item>
+         <widget class="QLabel" name="searchLabel">
+          <property name="text">
+           <string>Поиск по ФИО:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="searchEdit"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="searchButton">
+          <property name="text">
+           <string>Найти</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QGridLayout" name="filterGridLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="groupFilterLabel">
+          <property name="text">
+           <string>Группа:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QComboBox" name="groupFilterCombo"/>
+        </item>
+        <item row="0" column="2">
+         <widget class="QLabel" name="courseFilterLabel">
+          <property name="text">
+           <string>Курс:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="3">
+         <widget class="QComboBox" name="courseFilterCombo"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="yearFilterLabel">
+          <property name="text">
+           <string>Учебный год:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QComboBox" name="yearFilterCombo"/>
+        </item>
+        <item row="1" column="2">
+         <widget class="QLabel" name="facultyFilterLabel">
+          <property name="text">
+           <string>Факультет:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="3">
+         <widget class="QLineEdit" name="facultyFilterEdit"/>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="scholarshipFilterLabel">
+          <property name="text">
+           <string>Стипендия:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="scholarshipMinEdit"/>
+        </item>
+        <item row="2" column="2">
+         <widget class="QLabel" name="scholarshipToLabel">
+          <property name="text">
+           <string>до</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="3">
+         <widget class="QLineEdit" name="scholarshipMaxEdit"/>
+        </item>
+        <item row="3" column="0">
+         <widget class="QCheckBox" name="dormitoryFilterCheck">
+          <property name="text">
+           <string>Общежитие</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QPushButton" name="resetFiltersButton">
+          <property name="text">
+           <string>Сбросить фильтры</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTableView" name="tableView">
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <property name="selectionBehavior">
+       <enum>QAbstractItemView::SelectRows</enum>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="buttonLayout">
+      <item>
+       <layout class="QVBoxLayout" name="addDeleteLayout">
+        <item>
+         <widget class="QPushButton" name="addButton">
+          <property name="text">
+           <string>Добавить студента</string>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>1677215</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="deleteButton">
+          <property name="text">
+           <string>Удалить студента</string>
+          </property>
+          <property name="minimumSize">
+           <size>
+            <width>120</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>1677215</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPushButton" name="updateScholarshipButton">
+        <property name="text">
+         <string>Изменить стипендию</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>1677215</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="refreshButton">
+        <property name="text">
+         <string>Обновить список</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>120</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>1677215</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="statusLabel">
+      <property name="text">
+       <string>Готово</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QProgressBar" name="progressBar">
+      <property name="value">
+       <number>0</number>
+      </property>
+      <property name="textVisible">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1000</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuReports">
+    <property name="title">
+     <string>Отчеты</string>
+    </property>
+    <addaction name="actionFirstCourseDorm"/>
+    <addaction name="actionStudentGroupView"/>
+    <addaction name="actionCustomReport"/>
+   </widget>
+   <widget class="QMenu" name="menuService">
+    <property name="title">
+     <string>Сервис</string>
+    </property>
+    <addaction name="actionSettings"/>
+    <addaction name="actionRefresh"/>
+    <addaction name="actionExit"/>
+    <addaction name="actionLogin"/>
+   </widget>
+   <addaction name="menuReports"/>
+   <addaction name="menuService"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionAddStudent">
+   <property name="text">
+    <string>Добавить студента</string>
+   </property>
+  </action>
+  <action name="actionDeleteStudent">
+   <property name="text">
+    <string>Удалить студента</string>
+   </property>
+  </action>
+  <action name="actionUpdateScholarship">
+   <property name="text">
+    <string>Изменить стипендию</string>
+   </property>
+  </action>
+  <action name="actionFirstCourseDorm">
+   <property name="text">
+    <string>Первокурсники в общежитии</string>
+   </property>
+  </action>
+  <action name="actionStudentGroupView">
+   <property name="text">
+    <string>ФИО и группы</string>
+   </property>
+  </action>
+  <action name="actionCustomReport">
+   <property name="text">
+    <string>Настраиваемый отчет</string>
+   </property>
+  </action>
+  <action name="actionSettings">
+   <property name="text">
+    <string>Настройки</string>
+   </property>
+  </action>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>Обновить данные</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="actionLogin">
+   <property name="text">
+    <string>Вход в систему</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

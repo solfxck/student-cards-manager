@@ -1,0 +1,12 @@
+{
+  "database": {
+    "host": "localhost",
+    "port": "5432",
+    "name": "students_db",
+    "username": "postgres",
+    "password": "1"
+  },
+  "server": {
+    "port": 7435
+  }
+}

@@ -1,0 +1,32 @@
+# Build directories
+client/build/
+server/build/
+
+# Environment variables
+.env
+
+# Database files (if any local database files exist)
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+.directory
+.Trashes
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
